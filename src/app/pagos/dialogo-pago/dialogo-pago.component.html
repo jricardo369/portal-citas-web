@@ -1,0 +1,100 @@
+<h2 mat-dialog-title>{{titulo}}</h2>
+
+<mat-dialog-content>
+    <div class="iigwo-input" style="margin-right: 0; min-width: 240px;">
+        <label>Paciente</label>
+        <select [(ngModel)]="pago.paciente" [disabled]="esPaciente" >
+            <option *ngFor="let p of pacientes" [ngValue]="p">{{p.nombre}}</option>
+        </select>
+    </div>
+
+    <div class="iigwo-input" style="margin-right: 0;">
+        <label>Fecha</label>
+        <input type="date" [(ngModel)]="pago.fecha" [readOnly]="esPaciente">
+    </div>
+
+    <div class="iigwo-input" style="margin-right: 0;">
+        <label>Tipo</label>
+        <select [(ngModel)]="pago.tipoMovimiento" [disabled]="esPaciente">
+            <option *ngFor="let t of tiposPago" [ngValue]="t">{{t.descripcion}}</option>
+        </select>
+    </div>
+
+    <label *ngFor="let t of tiposPago">
+        <input type="radio" name="options" [value]="t.idTipo" [(ngModel)]="t.idTipo" ng-checked="t.idTipo==1">
+        {{t.descripcion}}
+    </label>
+
+    <div class="iigwo-input" style="margin-right: 0;">
+        <div class="wrapper">
+            <label>Monto</label>
+        </div>
+        
+        <div class="currency">
+            <input type="number" [ngModel]="!esPaciente ? pago.monto : (pago.monto | currency : 'MXN' : 'symbol' : undefined : 'es-Mx')"
+                (ngModelChange)="pago.monto = $event"
+                (keypress)="utilService.validateInput($event)" [readOnly]="esPaciente">
+            <span [hidden]='esPaciente'>$</span>
+        </div>
+    </div>
+   
+    <div  *ngIf="nuevo" style="display:flex; margin-bottom: 12px;" >
+        <div  class="iigwo-input" style="margin:0px;float: right;">
+        
+                <input type="checkbox"
+                style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 0;" [(ngModel)]="credito" [ngModelOptions]="{standalone: true}">
+            <label style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;"
+                >Credito</label>
+        </div>
+    </div>
+
+    
+
+    <div *ngIf="credito" class="iigwo-input" style="margin-right: 0;">
+        <div class="wrapper">
+            <label>Abono</label>
+        </div>
+        
+        <div class="currency">
+            <input type="number" [ngModel]="abono"
+                (ngModelChange)="pago.monto = $event"
+                (keypress)="utilService.validateInput($event)" >
+            <span >$</span>
+        </div>
+    </div>
+
+    <div class="iigwo-input" style="margin-right: 0;">
+        <label>Metodo de pago</label>
+        <select [(ngModel)]="pago.metodoPago" [disabled]="esPaciente">
+            <option *ngFor="let t of metodosPago" [ngValue]="t">{{t.descripcion}}</option>
+        </select>
+    </div>
+
+    <div class="iigwo-input" style="margin: 0;float: right;">
+        <input type="checkbox"
+            style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 0;" [(ngModel)]="enviarNot" [ngModelOptions]="{standalone: true}">
+        <label style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;"
+            >Enviar notificación</label>
+    </div><br>
+
+    <div class="iigwo-input descripcion" style="margin-right: 0;">
+        <label>Descripción</label>
+        <textarea type="string" [(ngModel)]="pago.descripcion" style="min-height: 130px; max-width: 900px;" [readOnly]="esPaciente"></textarea>
+    </div>
+
+    
+</mat-dialog-content>
+
+<mat-dialog-actions>
+
+    <button *ngIf="!creando && !esPaciente" class="iigwo" (click)='eliminar()'>Eliminar</button>
+    <button class="iigwo" style="margin-left:auto;" [ngStyle]="{'margin-right': esPaciente ? '0' : ''}" (click)='cerrar()'>{{creando ? "Cancelar" : "Cerrar"}}</button>
+    <button *ngIf="creando && !esPaciente" class="iigwo accent" style="margin-right:0;" (click)='crear()'>Crear</button>
+    <button *ngIf="!creando && !esPaciente" class="iigwo accent" style="margin-right:0;" (click)='editar()'>Guardar cambios</button>
+
+</mat-dialog-actions>
+
+<!-- CARGANDO-->
+<div class='iigwo-loading' *ngIf="cargando">
+    <mat-spinner></mat-spinner>
+</div>

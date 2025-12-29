@@ -1,0 +1,93 @@
+.btn-search {
+    align-self: flex-end;
+    height: 24px;
+    min-height: 24px;
+}
+
+.btn-search mat-icon {
+    height: 22px;
+}
+
+.btn-search label {
+    line-height: 22px;
+}
+
+.titulo{
+    border: 0;
+    font-size: 18px; 
+    color: #C07F00; 
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.subtitulo{
+    border: 0;
+    font-size: 16px; 
+    color: #9da0b0; 
+    text-align: left;
+    margin-top: 15px;
+}
+
+.text-cargos{
+    color: #0D9276;font-size: 18px;
+}
+
+.text-abonos{
+    color: #EE4266;font-size: 18px;
+}
+
+.text-saldo{
+    color: rgb(0, 89, 255);font-size: 18px;
+}
+
+.busqueda{
+    display:flex;
+    //border-radius: 5px;
+    //background-color: rgb(245, 245, 245);
+    //margin: 0 12px 12px 0;
+}
+
+.Efectivo{
+    color: #2E4053;
+    background-color: #EBEDEF;
+    border-radius: 10px;
+    padding: 1px 4px 1px 4px;
+}
+
+.Transferencia{
+    color: #2c3b7e;
+    background-color: #dbe1ff;
+    border-radius: 10px;
+    padding: 1px 4px 1px 4px;
+}
+
+.Cargo{
+    color:#0E6251;
+    background-color: #E8F8F5;
+    border-radius: 10px;
+    padding: 1px 4px 1px 4px;
+}
+
+.Abono{
+    color:#C0392B;
+    background-color: #FDEDEC;
+    border-radius: 10px;
+    padding: 1px 4px 1px 4px;
+}
+.mb-0 {
+    margin-bottom: 0;
+  }
+  
+  .ml-25 {
+    margin-left: 25px;
+  }
+  
+  .mb-20 {
+    margin-bottom: 25px;
+  }
+  
+  .paid{
+    color: #41949B;
+    text-align: right;
+    font-weight: bold;
+  }

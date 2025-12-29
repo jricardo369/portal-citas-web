@@ -1,0 +1,187 @@
+<app-workspace-nav>
+    <app-historial-clinico-nav></app-historial-clinico-nav>
+</app-workspace-nav>
+<div class='workspace'>
+    <div class='main'>
+
+        <app-experimental-menu [titulo]="titulo" i18n-titulo="@@Configuración general">
+
+            
+
+            <!-- <button (click)='refrescar()'>
+                <mat-icon svgIcon="refresh"></mat-icon>
+                <label i18n="@@Refrescar">Refrescar</label>
+            </button> -->
+
+            <button style="color: #E67E22;background: #FEF5E7;border-radius: 5px; height: 28px;"
+                (click)='descargarPdf()' [disabled]='!(this.paciente && this.paciente.idPaciente)'
+                *ngIf="paciente && paciente.nombre">
+                <mat-icon svgIcon="file-download"></mat-icon>
+                <label style="text-transform: none;">Descargar Expediente PDF</label>
+            </button>
+
+            <!--<button style="color: #577cf8;background: #FEF5E7;border-radius: 5px; height: 28px;"
+                (click)='verHistoriaClinica()' [disabled]='!(this.paciente && this.paciente.idPaciente)'
+                *ngIf="paciente && paciente.nombre">
+                <mat-icon svgIcon="assignment"></mat-icon>
+                <label>VER HISTORIA CLINICA</label>
+            </button>-->
+
+        </app-experimental-menu>
+
+        <div class='content'>
+            <div style="display:flex;">
+                <div class="iigwo-input" style="min-width: 240px;" *ngIf="!esPaciente"
+                    (change)="onChangePaciente($event)">
+                    <label>Paciente</label>
+                    <select [(ngModel)]="paciente">
+                        <option *ngFor="let p of pacientes" [ngValue]="p">{{p.nombre}}</option>
+                    </select>
+                </div>
+            </div>
+
+
+            <label style="border: 0;font-size: 13px; color: gray; text-align: left;" *ngIf="inicio == true">
+                Seleccione un paciente para poder realizar alguna operacion</label>
+
+
+            <div class="datosCliente" *ngIf="paciente && paciente.nombre">
+                
+             
+                <label *ngIf="paciente.sexo == 'M'" class="label-lugaresm">{{paciente.iniciales}}</label>
+                <label *ngIf="paciente.sexo == 'F'" class="label-lugaresf">{{paciente.iniciales}}</label>
+                <div class="pacienteI">
+
+                    
+                    <div>
+                        <label class="labelnombre" style="text-align: center;">Nombre del Paciente</label>
+                        <button class="button-solo-icon" (click)='editarPaciente(this.paciente.idPaciente)'
+                            [disabled]='!(this.paciente && this.paciente.idPaciente)'
+                            *ngIf="paciente && paciente.nombre">
+                            <mat-icon style="width: 17px; height: 16px; background: none;
+                                border: dashed 1px gray;
+                                border-radius: 3px;" svgIcon="edit"></mat-icon>
+                        </button>
+                        <br>
+                        <label class="nombre" style="text-align: center;">{{paciente.nombre}}</label>
+                        <label class="activo" style="text-align: center;">{{paciente.estatus == '1' ? 'Activo':
+                                'Inactivo'}}</label>
+
+                    </div>
+                    <div>
+                        <label style="text-align: center;">{{paciente.edad}} años - Tel. {{paciente.telefono}}</label>
+                        <br>
+                        <label class="labelsinhc" style="text-align: center;" *ngIf="conHistoriaClinica == false">No cuenta con historia clínica</label>
+                        <label class="labelsinhcAlta" (click)='verHistoriaClinica()' *ngIf="conHistoriaClinica == false">Dar de alta</label>
+                        <label class="labelsinhcVer" (click)='verHistoriaClinica()' style="text-align: center;" *ngIf="conHistoriaClinica == true">Ver historia clínica</label>
+                    </div>
+
+
+                </div>
+
+            </div><br>
+
+            <div class="datosCliente" *ngIf="paciente && paciente.nombre">
+
+                <div class="pacienteF">
+
+
+                    <img src="{{baseHref}}assets/img/time.png" class="imgcomponent">
+
+                    <div>
+                        <label class="labelnombre" style="text-align: center;">Ultima cita</label><br>
+                        <label *ngIf="paciente.fechaUltimaCita != null" class="subtituloPaciente">{{paciente.fechaUltimaCita}}</label>
+                        <label *ngIf="paciente.fechaUltimaCita == null" class="subtituloPaciente">No cuenta con alguna cita</label>
+
+                    </div>
+
+                </div>
+                <div class="pacienteF">
+
+
+                    <img src="{{baseHref}}assets/img/bill.png" class="imgcomponent">
+
+                    <div>
+                        <label class="labelnombre" style="text-align: center;">Pagos pendientes</label><br>
+                        <label *ngIf="paciente.pagoPendiente != null" class="subtituloPaciente">{{paciente.pagoPendiente | currency : 'MXN' : 'symbol' : undefined : 'en-MX'}}</label>
+                        <label *ngIf="paciente.pagoPendiente == null" class="subtituloPaciente">No tiene algun movimiento</label>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div style="width: 100%; margin-top:15px">
+                <div>
+
+                    <label class="subtitulo-general" *ngIf="paciente && paciente.nombre">Expediente</label><br>
+                </div>
+                <button class="btn-bt" style="background-color: #d0ece7; color: #148f77;"
+                (click)='altaHistorial()' *ngIf="!esPaciente && paciente && paciente.nombre">
+                <label i18n="@@Crear usuario">Alta Seguimento</label>
+            </button>
+
+            </div>
+
+            <!-- TABLA CON REGISTROS -->
+            <div style="display: flex; flex-flow: column; overflow: auto;width: 500px;"
+                *ngIf="paciente && paciente.nombre">
+
+                <label style="border: 0;font-size: 13px; color: gray; text-align: left;margin-top: 8px;"
+                    *ngIf="conData == false && inicio == false">
+                    No se encontraron registros en el expediente</label><br>
+                <table class='big' *ngIf="conData == true">
+
+                    <tr>
+                        <th class='' i18n="@@usuarios.Nombre">Fecha</th>
+                        <th class='' i18n="@@usuarios.Rol">Tipo</th>
+                        <th class='' i18n="@@usuarios.Usuario">Descripcion</th>
+                    </tr>
+                    <tr *ngFor='let p of historiales | slice:paginacion.begin:paginacion.end'>
+                        <td class=''><a (click)="abrirHistorial(p.idHistorial)">{{p.fecha.split(' ')[0] |
+                                date:'dd/MM/yyyy'}}</a></td>
+                        <td class=''> {{p.tipo.descripcion}} </td>
+                        <td class=''>{{p.descripcion}}</td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="99" style="text-align: right;line-height: 24px;" class="mini">
+                            <label i18n="@@Registros por página">
+                                Registros por página</label>
+                            <select [(ngModel)]="paginacion.size" (ngModelChange)="paginacion.fix()"
+                                style="margin: 0 8px; font-family: regular; height: 24px;">
+                                <option value="10">10</option>
+                                <option value="20">20</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                            {{paginacion.begin + 1}}-{{paginacion.end}} de {{paginacion.array.length}}
+                            <button class="iigwo small"
+                                style="margin: 0 0 0 8px; padding:0; height: 24px; min-height: 24px;"
+                                (click)="paginacion.back();">
+                                <mat-icon svgIcon="arrow-back"></mat-icon>
+                            </button>
+                            <button class="iigwo small"
+                                style="margin: 0 0 0 8px; padding:0; height: 24px; min-height: 24px;"
+                                (click)="paginacion.forward();">
+                                <mat-icon svgIcon="arrow-forward"></mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <!-- <p style="margin-top: 12px; margin-bottom: 18px; font-size: 11px;">
+                <span i18n="@@siNecesitaAyudaPuedeLeerEl">Si necesita ayuda puede leer el
+                </span>
+                <a target="_blank" [href]='utilService.rutaManual("ManualAdministracionGeneral")' i18n="@@manualAdministracionGeneral">manual de Administración General</a>
+            </p> -->
+        </div>
+
+        <div class='iigwo-loading' *ngIf="cargando">
+            <mat-spinner></mat-spinner>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,294 @@
+<h2 mat-dialog-title [ngClass]="{'mb-0': creando && !verCampoSolicitud}">Historia Clinica</h2>
+
+<mat-dialog-content style="padding-right: 12px;" >
+
+
+    <div style="width: 750px;">
+        
+        
+
+        <div class="iigwo-input">
+            <label required>¿Ha sido hospitalizado?</label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="haSidoHospitalizado" [(ngModel)]="inputhaSidoHospitalizado" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="haSidoHospitalizado" [(ngModel)]="inputhaSidoHospitalizado" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Sigue algun tratamiento médico?</label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="tratamientoMedico" [(ngModel)]="inputtratamientoMedico" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="tratamientoMedico" [(ngModel)]="inputtratamientoMedico" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>Especifique tratamiento médico</label>
+            <input type="text" [(ngModel)]="historiaClinica.tratamientoMedicoEsp">
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Esta tomando un medicamento actualmente?</label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="tomandoMedicamento" [(ngModel)]="inputtomandoMedicamento" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="tomandoMedicamento" [(ngModel)]="inputtomandoMedicamento" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>Especifique el medicamento que toma actualmente</label>
+            <input type="text" [(ngModel)]="historiaClinica.tomandoMedicamentoEsp">
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Es alergico algun medicamento?</label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="alergico" [(ngModel)]="inputalergico" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="alergico" [(ngModel)]="inputalergico" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>Especifique a que es alergico</label>
+            <input type="text" [(ngModel)]="historiaClinica.alergicoEsp">
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Ha tenido hemorragias que requieran tratamiento especial?</label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="hemorragiasTratEspecial" [(ngModel)]="inputhemorragiasTratEspecial" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="hemorragiasTratEspecial" [(ngModel)]="inputhemorragiasTratEspecial" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Ha tenido complicaciones por anestesia local?</label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="complAnesteciaLocal" [(ngModel)]="inputcomplAnesteciaLocal" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="complAnesteciaLocal" [(ngModel)]="inputcomplAnesteciaLocal" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Sangra excesivamente al cortarse?</label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="sangraExcesivamente" [(ngModel)]="inputsangraExcesivamente" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="sangraExcesivamente" [(ngModel)]="inputsangraExcesivamente" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Tiene problemas con su presion arterial ? </label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="probPresionArterial" [(ngModel)]="inputprobPresionArterial" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="probPresionArterial" [(ngModel)]="inputprobPresionArterial" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>Especifique el problema de su presión arterial</label>
+            <input type="text" [(ngModel)]="historiaClinica.probPresionArterialEsp">
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Ha recibido una transfusión sanguinea? </label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="recibidoTransfusionSanguinea" [(ngModel)]="inputrecibidoTransfusionSanguinea" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="recibidoTransfusionSanguinea" [(ngModel)]="inputrecibidoTransfusionSanguinea" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Esta usted embarazada actualmente? </label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="embarazada" [(ngModel)]="inputembarazada" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="embarazada" [(ngModel)]="inputembarazada" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Esta tomando acutalmente pastillas anticonceptivas? </label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="TomandoPastillasAnticonceptivas" [(ngModel)]="inputTomandoPastillasAnticonceptivas" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="TomandoPastillasAnticonceptivas" [(ngModel)]="inputTomandoPastillasAnticonceptivas" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>Padece alguna de estas enfermedades</label>
+            <p style="font-size: 12px;">Seleccione alguna</p>
+            <div>
+              <input type="checkbox" id="padeceEnfermedades1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades1"/>
+              <label for="padeceEnfermedades1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Fiebre reumatica</label><br>
+              <input type="checkbox" id="padeceEnfermedades2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades2"/>
+              <label for="padeceEnfermedades2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Lesiones cardiacas congénitas</label><br>
+              <input type="checkbox" id="padeceEnfermedades3" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades3"/>
+              <label for="padeceEnfermedades3" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Enfermedades cardiovasculares (transtorno cardiaco, ataque cardiaco, insuficiencia coronaria, oclusión coronaria, arterioesclerosis, convulsiones)</label><br>
+              <input type="checkbox" id="padeceEnfermedades4" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades4"/>
+              <label for="padeceEnfermedades4" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Asma</label><br>
+              <input type="checkbox" id="padeceEnfermedades5" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades5"/>
+              <label for="padeceEnfermedades5" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Desmayos pasajeros o prolongados</label><br>
+              <input type="checkbox" id="padeceEnfermedades6" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades6"/>
+              <label for="padeceEnfermedades6" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Diabetes</label><br>
+              <input type="checkbox" id="padeceEnfermedades7" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades7"/>
+              <label for="padeceEnfermedades7" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Artritis</label><br>
+              <input type="checkbox" id="padeceEnfermedades8" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades8"/>
+              <label for="padeceEnfermedades8" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Ulcera</label><br>
+              <input type="checkbox" id="padeceEnfermedades9" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades9"/>
+              <label for="padeceEnfermedades9" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Hepatitis</label><br>
+              <input type="checkbox" id="padeceEnfermedades10" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades10"/>
+              <label for="padeceEnfermedades10" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Transtornos Renales</label><br>
+              <input type="checkbox" id="padeceEnfermedades11" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades11"/>
+              <label for="padeceEnfermedades11" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Tubercolosis</label><br>
+              <input type="checkbox" id="padeceEnfermedades12" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades12"/>
+              <label for="padeceEnfermedades12" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">V.I.H SIDA</label><br>
+              <input type="checkbox" id="padeceEnfermedades13" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" [(ngModel)]="padeceEnfermedades13"/>
+              <label for="padeceEnfermedades13" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Alteraciones Psicológicas</label><br>
+            </div>
+          </div>
+
+          <div class="iigwo-input">
+            <label>Fecha de ultima visita</label>
+            <input type="date" [(ngModel)]="historiaClinica.fechaUltimaVisita">
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Cuantas veces al día se cepilla los dientes?</label>
+            <input type="text" [(ngModel)]="historiaClinica.diasAlDiaCepillado">
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Utiliza hilo dental en su higiene diaria? </label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="utilizaHiloDental" [(ngModel)]="inpututilizaHiloDental" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="utilizaHiloDental" [(ngModel)]="inpututilizaHiloDental" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Utiliza algún accesorio extra en su higiene? </label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="accesorioExtraHigiene" [(ngModel)]="inputaccesorioExtraHigiene" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="accesorioExtraHigiene" [(ngModel)]="inputaccesorioExtraHigiene" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Se ha hecho algún tratamiento dental ? si o no especificar? </label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="tratamientoDental" [(ngModel)]="inputtratamientoDental" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="tratamientoDental" [(ngModel)]="inputtratamientoDental" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Ha tenido o tiene limitación al abrir o cerrar la boca? </label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="limitacionAbrirBoca" [(ngModel)]="inputlimitacionAbrirBoca" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="limitacionAbrirBoca" [(ngModel)]="inputlimitacionAbrirBoca" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Fuma? </label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="fuma" [(ngModel)]="inputfuma" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="fuma" [(ngModel)]="inputfuma" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Se muerde las uñas o labios?</label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="muerdeUnas" [(ngModel)]="inputmuerdeUnas" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="muerdeUnas" [(ngModel)]="inputmuerdeUnas" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Aprieta los dientes? </label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="aprietaDientes" [(ngModel)]="inputaprietaDientes" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="aprietaDientes" [(ngModel)]="inputaprietaDientes" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Respira por la boca? </label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="respiraPorLaBoca" [(ngModel)]="inputrespiraPorLaBoca" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="respiraPorLaBoca" [(ngModel)]="inputrespiraPorLaBoca" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label required>¿Le sangra la encía al cepillarse los dientes?</label>
+            <form>
+              <input type="radio" id="siHiAsignado1" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="sangraEncias" [(ngModel)]="inputsangraEncias" value="Si"/>
+              <label for="siHiAsignado1" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">Si</label>
+              <input type="radio" id="siHiAsignado2" style="width: 15px;display: inline-block;line-height: 18px;margin: 0 6px 0 4px;" name="sangraEncias" [(ngModel)]="inputsangraEncias" value="No"/>
+              <label for="siHiAsignado2" style="display: inline-block;line-height: 24px;margin: 0;font-size: 12px;">No</label>
+            </form>
+          </div>
+
+          <div class="iigwo-input">
+            <label>Observaciones</label>
+            <textarea [(ngModel)]="historiaClinica.observaciones"></textarea>
+          </div>
+
+      </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <button class="iigwo" style="margin-left:auto;" (click)='cerrar()'>Cerrar</button>
+    <button class="iigwo" style="color: #FFFFFF;background: dodgerblue;" (click)='descargarCita()'
+      *ngIf="!creando">Download</button>
+    <!-- <button class="iigwo" style="color: #FFFFFF;background: #EAB570;" (click)='no_show()'
+      *ngIf="!creando">No-show</button> -->
+    <button class="iigwo accent" style="margin-right:0;" (click)='crear()' *ngIf="!creando">Guardar</button>
+  </mat-dialog-actions>
+
+  <!-- CARGANDO-->
+<div class='iigwo-loading' *ngIf="cargando">
+    <mat-spinner></mat-spinner>
+  </div>

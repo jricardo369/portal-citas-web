@@ -1,0 +1,87 @@
+<h2 mat-dialog-title>{{titulo}}</h2>
+
+<mat-dialog-content>
+    <div class="iigwo-input" style="margin-right: 0;">
+        <div class='wrapper'>
+            <label>
+                <div style='display: inline;'>Paciente</div>
+                <a (click)='mostrarCraerNvoPct = true'>Crear paciente</a>
+            </label>
+        </div>
+        <select [(ngModel)]="cita.paciente">
+            <option *ngFor="let p of pacientes" [ngValue]="p">{{p.nombre}}</option>
+        </select>
+    </div>
+
+    <!--<div class="iigwo-input" style="margin-right: 0;">
+        <label>Fecha</label>
+        <input type="date" [(ngModel)]="cita.fecha">
+    </div>
+   
+    <div class="iigwo-input" style="margin-right: 0;">
+        <label>Hora inicio</label>
+        <input type="time" [(ngModel)]="cita.horaInicio">
+    </div>
+
+    <div class="iigwo-input" style="margin-right: 0;">
+        <label>Hora fin</label>
+        <input type="time" [(ngModel)]="cita.horaFin">
+    </div>-->
+
+    <div class="iigwo-input descripcion" style="margin-right: 0;">
+        <label>Comentario</label>
+        <textarea type="string" [(ngModel)]="cita.comentario" style="min-height: 48px;"></textarea>
+    </div>
+    <div style="display: flex;">
+        <div class="iigwo-input">
+          <label>Fecha</label>
+          <input type="date" [(ngModel)]="cita.fecha">
+        </div>
+        <div class="iigwo-input">
+          <label>Hora</label>
+          <select [(ngModel)]="cita.hora" style="min-width: 74px;">
+            <option *ngFor="let time of arrTime" [ngValue]="time">
+              {{time}}</option>
+          </select>
+        </div>
+        <div class="iigwo-input">
+          <label>Type</label>
+          <select [(ngModel)]="cita.tipo" style="min-width: 60px;">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+      </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions>
+
+    <button *ngIf="!creando" class="iigwo" (click)='eliminar()'>Eliminar</button>
+    <button class="iigwo" style="margin-left:auto;" (click)='cerrar()'>{{creando ? "Cancelar" : "Cerrar"}}</button>
+    <button *ngIf="creando" class="iigwo accent" style="margin-right:0;" (click)='crear()'>Crear</button>
+    <button *ngIf="!creando" class="iigwo accent" style="margin-right:0;" (click)='editar()'>Guardar cambios</button>
+
+</mat-dialog-actions>
+
+<!-- CARGANDO-->
+<div class='iigwo-loading' *ngIf="cargando">
+    <mat-spinner></mat-spinner>
+</div>
+
+<div *ngIf='mostrarCraerNvoPct' class='iigwo-dialog-background'>
+    <div class='iigwo-dialog'>
+        <h3> Crear nuevo paciente</h3>
+        <p>Al crear el paciente podras completar todos los datos en el módulo de administrador</p>
+
+        <div [ngClass]="{'iigwo-input' : true, 'error' : faltaNombrePct}">
+            <label>Nombre</label>
+            <input [(ngModel)]="paciente.nombre" type="string">
+        </div>
+        <p style="margin-top: -8px; margin-bottom: 18px; font-size: 11px" *ngIf="faltaNombreClt">No debe faltar el nombre</p>
+
+        <button class="iigwo accent" style="margin-right:0;" (click)='crearPacienteNv()'>Crear</button>
+        <button class="iigwo"  (click)='mostrarCraerNvoPct = false'>Cancelar</button>
+    </div>
+    
+</div>
